@@ -1,8 +1,9 @@
 /**
  * Komponen Sidebar - English Mate AI
- * Integrasi Storage Manager & Template HTML Inline (Sprint 03 - Tahap 3.7 & 3.8)
+ * Integrasi Storage Manager, Template HTML Inline, & Firebase Logout (Sprint 07B)
  */
 
+import { AuthService } from '../../services/auth-service.js';
 import * as StorageModule from '../../core/storage.js';
 
 const StorageManager = StorageModule.StorageManager || StorageModule.default || StorageModule;
@@ -15,7 +16,7 @@ export async function initSidebar() {
     }
 
     try {
-        // Render template HTML secara langsung (inline) untuk menghindari masalah fetch/cache
+        // Render template HTML secara langsung (inline) termasuk elemen tombol Logout di bagian footer
         container.innerHTML = `
             <aside class="app-sidebar" id="app-sidebar">
                 <div class="sidebar-header" style="display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 1.25rem 0.5rem;">
@@ -102,13 +103,19 @@ export async function initSidebar() {
                                 <span class="sidebar-text">Settings</span>
                             </a>
                         </li>
+                        <li class="sidebar-item">
+                            <a href="#logout" id="logout-btn" class="sidebar-link logout-btn" data-link="logout">
+                                <svg class="sidebar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                                <span class="sidebar-text">Logout</span>
+                            </a>
+                        </li>
                     </ul>
                 </div>
             </aside>
             <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
         `;
 
-        // Pulihkan status collapse dari Local Storage
+        // Pulihkan status collapse dari Local Storage / StorageManager
         let savedCollapseState = false;
         if (StorageManager && typeof StorageManager.get === 'function') {
             savedCollapseState = StorageManager.get('sidebar_collapsed');
@@ -121,6 +128,7 @@ export async function initSidebar() {
         }
 
         setupSidebarEvents();
+        setupLogoutHandler();
         updateActiveMenu();
         window.addEventListener('hashchange', updateActiveMenu);
 
@@ -136,6 +144,10 @@ function setupSidebarEvents() {
 
     links.forEach(link => {
         link.addEventListener('click', () => {
+            // Abaikan penutupan mobile otomatis jika tombol logout diklik (karena akan diredirect)
+            if (link.id === 'logout-btn' || link.classList.contains('logout-btn')) {
+                return;
+            }
             if (window.innerWidth <= 1024) {
                 toggleMobileSidebar(false);
             }
@@ -152,6 +164,45 @@ function setupSidebarEvents() {
         backdrop.addEventListener('click', () => {
             toggleMobileSidebar(false);
         });
+    }
+}
+
+function setupLogoutHandler() {
+    const logoutBtn = document.getElementById('logout-btn') || document.querySelector('.logout-btn');
+    if (!logoutBtn) return;
+
+    if (logoutBtn.dataset.logoutInitialized) return;
+    logoutBtn.dataset.logoutInitialized = 'true';
+
+    logoutBtn.addEventListener('click', async (e) => {
+        e.preventDefault();
+
+        const isConfirmed = window.confirm('Apakah Anda yakin ingin keluar dari akun?');
+        if (!isConfirmed) {
+            return;
+        }
+
+        try {
+            await AuthService.logout();
+            showToastMessage('Anda berhasil keluar.');
+
+            setTimeout(() => {
+                window.location.hash = '#login';
+            }, 800);
+
+        } catch (error) {
+            console.error('Logout Error:', error.message);
+            const errorMessage = 'Gagal keluar dari sesi. Silakan coba lagi.';
+            showToastMessage(errorMessage);
+        }
+    });
+}
+
+function showToastMessage(message) {
+    if (window.showToast) {
+        window.showToast(message);
+    } else {
+        window.dispatchEvent(new CustomEvent('show-toast', { detail: { message } }));
     }
 }
 
