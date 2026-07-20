@@ -1,0 +1,83 @@
+/* =========================================
+   Responsive Behaviour - English Mate AI
+   Sesuai Tahap 3.6 (Desktop, Tablet, Mobile)
+   ========================================= */
+
+/* --- 1. DESKTOP VIEW (> 1024px) --- */
+/* Kondisi default: Sidebar terbuka penuh (260px) dan tombol hamburger disembunyikan */
+@media (min-width: 1025px) {
+    .app-sidebar {
+        transform: translateX(0) !important;
+        width: 260px;
+    }
+
+    body.sidebar-collapsed .app-sidebar {
+        width: 72px;
+    }
+
+    body:not(.sidebar-collapsed) #main-layout {
+        margin-left: 260px;
+    }
+
+    body.sidebar-collapsed #main-layout {
+        margin-left: 72px;
+    }
+
+    .mobile-menu-toggle {
+        display: none !important;
+    }
+
+    .sidebar-backdrop {
+        display: none !important;
+    }
+}
+
+/* --- 2. TABLET & MOBILE VIEW (<= 1024px) --- */
+/* Sidebar berubah menjadi Drawer (tersembunyi secara default), tombol hamburger muncul */
+@media (max-width: 1024px) {
+    .app-sidebar {
+        transform: translateX(-100%);
+        width: 260px !important;
+        transition: transform 0.3s ease-in-out;
+    }
+
+    /* Konten utama memenuhi lebar layar penuh */
+    #main-layout, 
+    main, 
+    .main-content {
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+
+    /* Tampilkan tombol Hamburger di Navbar */
+    .mobile-menu-toggle {
+        display: flex !important;
+    }
+
+    /* Saat Drawer dibuka di perangkat mobile/tablet */
+    body.sidebar-mobile-open .app-sidebar {
+        transform: translateX(0) !important;
+    }
+
+    body.sidebar-mobile-open .sidebar-backdrop {
+        display: block !important;
+        opacity: 1 !important;
+    }
+}
+
+/* --- 3. SMALL MOBILE VIEW (<= 480px) --- */
+/* Penyesuaian padding dan elemen agar pas di layar kecil */
+@media (max-width: 480px) {
+    .navbar {
+        padding: 0 1rem !important;
+    }
+
+    /* Sembunyikan teks brand agar tidak sesak di layar HP kecil, sisakan logo */
+    .brand-name {
+        display: none !important;
+    }
+
+    #main-layout {
+        padding: 12px !important;
+    }
+}

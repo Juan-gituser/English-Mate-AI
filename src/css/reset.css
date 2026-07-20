@@ -1,0 +1,77 @@
+/* =========================================
+   Modern CSS Reset - English Mate AI
+   ========================================= */
+
+/* 1. Box Sizing Rules */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* 2. Reset Margin & Padding */
+* {
+  margin: 0;
+  padding: 0;
+}
+
+/* Mencegah overscroll pada browser modern (Chrome) */
+html, 
+body {
+  height: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 3. Reset List */
+ul,
+ol,
+menu {
+  list-style: none;
+}
+
+/* 4. Reset Anchor (Link) */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* 5. Reset Image & Media */
+img,
+picture,
+svg,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* 6. Reset Input & Button */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: none;
+  outline: none;
+}
+
+/* 7. Perilaku khusus Button */
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* Menghapus clear icon default pada input search di Chrome */
+input[type="search"]::-webkit-search-decoration,
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-results-button,
+input[type="search"]::-webkit-search-results-decoration {
+  display: none;
+}

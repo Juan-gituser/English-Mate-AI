@@ -1,0 +1,78 @@
+/* =========================================
+   Footer Component - English Mate AI
+   ========================================= */
+
+.app-footer {
+    width: 100%;
+    background-color: var(--bg-surface);
+    border-top: 1px solid var(--border-color);
+    padding: 1rem 1.5rem;
+    box-sizing: border-box;
+    transition: background-color var(--transition-normal), border-color var(--transition-normal);
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.footer-info {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: var(--text-xs, 0.75rem);
+    color: var(--text-secondary);
+}
+
+.footer-app-name {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.footer-divider {
+    color: var(--text-secondary);
+    opacity: 0.5;
+}
+
+/* --- Social Links --- */
+.footer-socials {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-full, 50%);
+    color: var(--text-secondary);
+    background-color: transparent;
+    transition: all var(--transition-fast);
+}
+
+.social-link:hover {
+    color: var(--color-primary);
+    background-color: var(--bg-surface-hover, rgba(128, 128, 128, 0.1));
+}
+
+/* --- Responsive Media Query --- */
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .footer-info {
+        justify-content: center;
+    }
+}

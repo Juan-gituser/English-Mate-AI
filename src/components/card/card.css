@@ -1,0 +1,58 @@
+/* =========================================
+   Card Component - English Mate AI
+   ========================================= */
+
+.card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-normal);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* Memastikan konten tidak keluar dari lengkungan radius */
+}
+
+/* Hover Effect Standar */
+.card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+/* Modifikasi untuk Card yang bisa diklik (Clickable) */
+.card.card-clickable {
+  cursor: pointer;
+}
+
+.card.card-clickable:hover {
+  border-color: var(--border-color-focus);
+  transform: translateY(-2px); /* Efek kartu sedikit terangkat */
+  box-shadow: var(--shadow-lg);
+}
+
+/* --- STRUKTUR CARD --- */
+.card-header,
+.card-body,
+.card-footer {
+  padding: 1rem 1.25rem;
+}
+
+.card-header {
+  border-bottom: 1px solid var(--border-color);
+}
+
+.card-header:empty,
+.card-footer:empty {
+  display: none; /* Sembunyikan garis jika header/footer kosong */
+}
+
+.card-body {
+  flex-grow: 1; /* Memastikan body memenuhi ruang jika card memiliki tinggi tetap */
+}
+
+.card-footer {
+  border-top: 1px solid var(--border-color);
+  background-color: var(--bg-surface-hover); /* Sedikit berbeda dari body card */
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}

@@ -1,0 +1,124 @@
+/* =========================================
+   Theme-Adaptive Layout - English Mate AI
+   ========================================= */
+
+/* =========================================
+   Theme-Adaptive Layout - English Mate AI
+   ========================================= */
+
+/* 1. Atur HTML & Body agar latar belakang mengikuti variabel tema global */
+html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    min-height: 100vh !important;
+    background-color: var(--bg-main) !important;
+    color: var(--text-primary) !important;
+    box-sizing: border-box;
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* 2. Transisi universal untuk elemen layout & komponen agar mulus & seragam */
+body, 
+#main-layout, 
+.content-body, 
+#router-view, 
+#footer-container, 
+.app-sidebar, 
+.sidebar-link, 
+.app-navbar, 
+.card, 
+.btn, 
+input, 
+select, 
+textarea {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+/* 2. Root Aplikasi Utama */
+#app {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    background-color: var(--bg-main) !important;
+    position: relative;
+}
+
+/* 3. Main Layout di sebelah kanan Sidebar */
+#main-layout {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1;
+    min-height: 100vh;
+    margin-left: 260px; /* Lebar default sidebar desktop */
+    background-color: var(--bg-main) !important;
+    color: var(--text-primary) !important;
+    box-sizing: border-box;
+    transition: margin-left 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Saat Sidebar di-collapse */
+body.sidebar-collapsed #main-layout {
+    margin-left: 72px;
+}
+
+/* 4. Area Konten Tengah (Mengisi ruang secara fleksibel & mendorong footer ke bawah) */
+.content-body {
+    flex: 1 0 auto;
+    padding: 1.5rem;
+    box-sizing: border-box;
+    background-color: var(--bg-main) !important;
+    color: var(--text-primary) !important;
+}
+
+/* 5. ELEMEN DI ROUTER-VIEW MENGIKUTI TEMA */
+#router-view {
+    background-color: var(--bg-main) !important;
+    color: var(--text-primary) !important;
+    width: 100%;
+}
+
+/* Mengatasi teks di dalam router-view atau content-body agar otomatis kontras */
+#router-view *, 
+.content-body h1, 
+.content-body h2, 
+.content-body p {
+    color: var(--text-primary) !important;
+}
+
+/* 6. Perbaikan Breadcrumb adaptif tema */
+.app-breadcrumb {
+    margin-bottom: 1rem;
+}
+
+.app-breadcrumb .breadcrumb-link {
+    color: var(--text-secondary) !important;
+    transition: color 0.2s ease;
+}
+
+.app-breadcrumb .breadcrumb-link:hover {
+    color: var(--color-primary) !important;
+}
+
+.app-breadcrumb .breadcrumb-item.active {
+    color: var(--text-primary) !important;
+    font-weight: 600;
+}
+
+/* 7. Footer menempel di bagian bawah secara rapi dan adaptif */
+#footer-container {
+    flex-shrink: 0;
+    width: 100%;
+    background-color: var(--bg-surface) !important;
+    border-top: 1px solid var(--border-color) !important;
+    color: var(--text-primary) !important;
+}
+
+/* 8. Responsif untuk Mobile & Tablet */
+@media (max-width: 1024px) {
+    #main-layout {
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+}
